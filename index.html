@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="FOCUS — a quiet, local-first space for focused work.">
+  <title>FOCUS — Concentration Timer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="FOCUS home">FOCUS<span>.</span></a>
+      <div class="header-right">
+        <span class="local-indicator"><i></i> LOCAL SESSION</span>
+        <button class="icon-button" id="settings-open" aria-label="Open settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 1 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 1 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 1 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 1 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 1 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace" aria-label="Focus timer">
+        <div class="eyebrow">A QUIET SPACE TO GET THINGS DONE</div>
+        <nav class="mode-switch" aria-label="Timer type">
+          <button class="mode-tab active" data-view="pomodoro" aria-pressed="true">Pomodoro</button>
+          <button class="mode-tab" data-view="custom" aria-pressed="false">Custom timer</button>
+        </nav>
+
+        <section id="pomodoro-view" class="timer-view">
+          <div class="session-switch" aria-label="Pomodoro session">
+            <button class="session-tab active" data-mode="focus" aria-pressed="true">Focus</button>
+            <button class="session-tab" data-mode="short" aria-pressed="false">Short break</button>
+            <button class="session-tab" data-mode="long" aria-pressed="false">Long break</button>
+          </div>
+          <div class="timer-stage" id="pomodoro-stage">
+            <svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="ring-track" cx="160" cy="160" r="148"></circle>
+              <circle class="ring-progress" id="pomodoro-ring" cx="160" cy="160" r="148"></circle>
+            </svg>
+            <div class="timer-content">
+              <div class="timer-caption" id="pomodoro-caption">TIME TO FOCUS</div>
+              <div class="time-display" id="pomodoro-time" role="timer" aria-live="off">25:00</div>
+              <div class="timer-subtitle" id="pomodoro-subtitle">One thing at a time.</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="primary-button" id="pomodoro-start">START</button>
+            <button class="secondary-button" id="pomodoro-reset">RESET</button>
+          </div>
+          <div class="session-count"><span id="completed-count">0</span> FOCUS SESSIONS COMPLETED</div>
+        </section>
+
+        <section id="custom-view" class="timer-view hidden">
+          <div class="custom-label">SET YOUR OWN PACE</div>
+          <div class="custom-stage timer-stage" id="custom-stage">
+            <svg class="progress-ring" viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="ring-track" cx="160" cy="160" r="148"></circle>
+              <circle class="ring-progress" id="custom-ring" cx="160" cy="160" r="148"></circle>
+            </svg>
+            <div class="timer-content">
+              <div class="timer-caption">CUSTOM SESSION</div>
+              <div class="time-display" id="custom-time" role="timer" aria-live="off">30:00</div>
+              <div class="timer-subtitle" id="custom-subtitle">Choose a duration and begin.</div>
+            </div>
+          </div>
+          <div class="duration-editor" aria-label="Custom timer duration">
+            <label><span>HOURS</span><input id="custom-hours" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
+            <b>:</b>
+            <label><span>MINUTES</span><input id="custom-minutes" type="number" min="0" max="59" value="30" inputmode="numeric"></label>
+            <b>:</b>
+            <label><span>SECONDS</span><input id="custom-seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+          </div>
+          <div class="controls">
+            <button class="primary-button" id="custom-start">START</button>
+            <button class="secondary-button" id="custom-reset">RESET</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>LESS NOISE. MORE FOCUS.</span>
+      <span>YOUR TIME, YOUR SPACE.</span>
+    </footer>
+  </div>
+
+  <div class="overlay hidden" id="settings-overlay">
+    <aside class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-header">
+        <div><div class="eyebrow">PERSONALIZE YOUR SESSION</div><h2 id="settings-title">Settings</h2></div>
+        <button class="icon-button close-button" id="settings-close" aria-label="Close settings">×</button>
+      </div>
+      <div class="settings-content">
+        <section class="setting-group">
+          <h3>POMODORO DURATIONS</h3>
+          <label class="setting-row"><span>Focus <small>Minutes</small></span><input id="setting-focus" type="number" min="1" max="180"></label>
+          <label class="setting-row"><span>Short break <small>Minutes</small></span><input id="setting-short" type="number" min="1" max="60"></label>
+          <label class="setting-row"><span>Long break <small>Minutes</small></span><input id="setting-long" type="number" min="1" max="120"></label>
+        </section>
+        <section class="setting-group">
+          <h3>NOTIFICATIONS</h3>
+          <label class="setting-row"><span>Completion sound <small>Play a tone when a timer ends</small></span><input id="setting-sound" class="toggle" type="checkbox"></label>
+        </section>
+        <section class="setting-group">
+          <h3>APPEARANCE</h3>
+          <label class="setting-row"><span>Timer progress</span>
+            <select id="setting-appearance"><option value="circular">Circular</option><option value="linear">Linear</option><option value="minimal">Minimal</option></select>
+          </label>
+        </section>
+        <p class="settings-note">Settings are saved automatically on this device.</p>
+      </div>
+      <button class="done-button" id="settings-done">DONE</button>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
